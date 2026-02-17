@@ -7,11 +7,8 @@ function getHomeStation() {
   return document.querySelector('input[name="home-station"]:checked').value;
 }
 
-// データ格納（ダイヤ種別ごと）
-const timetableData = {
-  weekday: { up: null, down: null },
-  holiday: { up: null, down: null },
-};
+// データ格納
+const timetableData = { up: null, down: null };
 
 // === ユーティリティ関数 ===
 
@@ -40,29 +37,22 @@ function formatDuration(minutes) {
 
 // === データ読み込み ===
 
-// 現在選択中のダイヤ種別のデータを返す
 function getUpData() {
-  const dayType = document.querySelector('input[name="day-type"]:checked').value;
-  return timetableData[dayType].up;
+  return timetableData.up;
 }
 
 function getDownData() {
-  const dayType = document.querySelector('input[name="day-type"]:checked').value;
-  return timetableData[dayType].down;
+  return timetableData.down;
 }
 
 async function loadData() {
   try {
-    const [upWeekday, downWeekday, upHoliday, downHoliday] = await Promise.all([
+    const [upData, downData] = await Promise.all([
       fetch("data/up_weekday.json").then((r) => r.json()),
       fetch("data/down_weekday.json").then((r) => r.json()),
-      fetch("data/up_holiday.json").then((r) => r.json()),
-      fetch("data/down_holiday.json").then((r) => r.json()),
     ]);
-    timetableData.weekday.up = upWeekday;
-    timetableData.weekday.down = downWeekday;
-    timetableData.holiday.up = upHoliday;
-    timetableData.holiday.down = downHoliday;
+    timetableData.up = upData;
+    timetableData.down = downData;
   } catch (e) {
     console.error("時刻表データの読み込みに失敗しました:", e);
     document.getElementById("results").innerHTML =
@@ -351,13 +341,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
-  // ダイヤ種別切り替え時に結果をクリア
-  document.querySelectorAll('input[name="day-type"]').forEach((radio) => {
-    radio.addEventListener("change", () => {
-      const direction = document.querySelector('input[name="direction"]:checked').value;
-      renderRouteMap(direction, []);
-      document.getElementById("results").innerHTML = "";
-      document.getElementById("results-header").innerHTML = "";
-    });
-  });
+
 });

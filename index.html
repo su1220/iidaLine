@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>飯田線 中部天竜発着 往復時刻表</title>
+  <title>飯田線 往復時刻表</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>飯田線 中部天竜発着 往復時刻表</h1>
-    <p class="subtitle">中部天竜駅から電車に乗って帰ってくる往復パターンを検索</p>
+    <h1>飯田線 往復時刻表</h1>
+    <p class="subtitle">出発駅から電車に乗って帰ってくる往復パターンを検索</p>
   </header>
 
   <main>
@@ -17,7 +17,19 @@
       <!-- 検索パネル -->
       <section class="search-panel">
         <h2>検索条件</h2>
-        <p class="fixed-station">出発駅: <strong>中部天竜</strong>（固定）</p>
+        <div class="form-group">
+          <label>出発駅</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="home-station" value="中部天竜" checked>
+              中部天竜
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="home-station" value="平岡">
+              平岡
+            </label>
+          </div>
+        </div>
 
         <div class="form-group">
           <label>ダイヤ種別</label>

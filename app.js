@@ -1,7 +1,11 @@
 // 飯田線 中部天竜発着 往復時刻表アプリ
 
-const HOME_STATION = "中部天竜";
 const MIN_STAY_MINUTES = 5; // 最低滞在時間（分）
+
+// 選択中の出発駅を返す
+function getHomeStation() {
+  return document.querySelector('input[name="home-station"]:checked').value;
+}
 
 // データ格納（ダイヤ種別ごと）
 const timetableData = {
@@ -157,11 +161,11 @@ function searchRoundTrips(direction, departureAfter, returnBefore) {
   const returnData = direction === "up" ? downData : upData;
 
   // 中部天竜の駅インデックスを取得
-  const homeIdxOut = outboundData.stations.indexOf(HOME_STATION);
-  const homeIdxRet = returnData.stations.indexOf(HOME_STATION);
+  const homeIdxOut = outboundData.stations.indexOf(getHomeStation());
+  const homeIdxRet = returnData.stations.indexOf(getHomeStation());
 
   if (homeIdxOut === -1 || homeIdxRet === -1) {
-    console.error("中部天竜が見つかりません");
+    console.error("出発駅が見つかりません:", getHomeStation());
     return [];
   }
 
@@ -270,7 +274,7 @@ function renderRouteMap(direction, reachableStations) {
   if (!data) return;
 
   // 中部天竜のインデックス
-  const homeIdx = data.stations.indexOf(HOME_STATION);
+  const homeIdx = data.stations.indexOf(getHomeStation());
 
   // 中部天竜と、それより先の駅のみ表示
   const stationsToShow = data.stations.slice(homeIdx);
@@ -280,7 +284,7 @@ function renderRouteMap(direction, reachableStations) {
   mapDiv.innerHTML = stationsToShow
     .map((name) => {
       const classes = ["station-item"];
-      if (name === HOME_STATION) classes.push("home-station");
+      if (name === getHomeStation()) classes.push("home-station");
       if (reachableSet.has(name)) classes.push("reachable");
       return `<div class="${classes.join(" ")}">${name}</div>`;
     })
@@ -332,6 +336,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll('input[name="direction"]').forEach((radio) => {
     radio.addEventListener("change", () => {
       renderRouteMap(radio.value, []);
+      document.getElementById("results").innerHTML = "";
+      document.getElementById("results-header").innerHTML = "";
+    });
+  });
+
+  // 出発駅切り替え時に路線図更新＋結果クリア
+  document.querySelectorAll('input[name="home-station"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      const direction = document.querySelector('input[name="direction"]:checked').value;
+      renderRouteMap(direction, []);
       document.getElementById("results").innerHTML = "";
       document.getElementById("results-header").innerHTML = "";
     });

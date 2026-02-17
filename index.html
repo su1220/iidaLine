@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飯田線 中部天竜発着 往復時刻表</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>飯田線 中部天竜発着 往復時刻表</h1>
+    <p class="subtitle">中部天竜駅から電車に乗って帰ってくる往復パターンを検索</p>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- 検索パネル -->
+      <section class="search-panel">
+        <h2>検索条件</h2>
+        <p class="fixed-station">出発駅: <strong>中部天竜</strong>（固定）</p>
+
+        <div class="form-group">
+          <label>ダイヤ種別</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="day-type" value="weekday" checked>
+              平日
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="day-type" value="holiday">
+              土休日
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>方面選択</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="direction" value="up" checked>
+              上り（豊橋方面）
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="direction" value="down">
+              下り（辰野方面）
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="departure-time">出発時刻（以降）</label>
+          <div class="time-input-wrapper">
+            <select id="departure-time"></select>
+            <button type="button" id="now-btn" class="btn-small">現在時刻</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="return-time">帰着時刻（まで）</label>
+          <select id="return-time"></select>
+        </div>
+
+        <button type="button" id="search-btn" class="btn-primary">検索</button>
+      </section>
+
+      <!-- 検索結果 -->
+      <section class="results-panel">
+        <div id="results-header"></div>
+        <div id="results"></div>
+      </section>
+    </div>
+
+    <!-- 路線図サイドバー -->
+    <aside class="route-sidebar" id="route-sidebar">
+      <h3>路線図</h3>
+      <div id="route-map"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>※ サンプルデータによる動作確認用です。実際の時刻表とは異なる場合があります。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
